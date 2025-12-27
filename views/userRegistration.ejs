@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Login V3</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--===============================================================================================-->	
+	<link rel="icon" type="image/png" href="userReg_Loging/images/icons/favicon.ico"/>
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="userReg_Loging/userReg_Loging/vendor/bootstrap/css/bootstrap.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="userReg_Loging/fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="userReg_Loging/fonts/iconic/css/material-design-iconic-font.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="userReg_Loging/userReg_Loging/vendor/animate/animate.css">
+<!--===============================================================================================-->	
+	<link rel="stylesheet" type="text/css" href="userReg_Loging/userReg_Loging/vendor/css-hamburgers/hamburgers.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="userReg_Loging/userReg_Loging/vendor/animsition/css/animsition.min.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="userReg_Loging/userReg_Loging/vendor/select2/select2.min.css">
+<!--===============================================================================================-->	
+	<link rel="stylesheet" type="text/css" href="userReg_Loging/userReg_Loging/vendor/daterangepicker/daterangepicker.css">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="userReg_Loging/css/util.css">
+	<link rel="stylesheet" type="text/css" href="userReg_Loging/css/main.css">
+
+	<!-- custom css  -->
+	<link rel="stylesheet" type="text/css" href="userReg_Loging/css/custom.css">
+
+<!--===============================================================================================-->
+</head>
+<body>
+	
+	<div class="limiter">
+		<div class="container-login100" style="background-image: url('images/bg-01.jpg');">
+			<div class="wrap-login100">
+              
+                    
+				<form action="/userRegInsertAPI" method="POST" class="login100-form validate-form" enctype="multipart/form-data">
+                    
+					<!-- <span class="login100-form-logo">
+						<i class="zmdi zmdi-landscape"></i>
+					</span> -->
+                     <center><p class="p_msg" style="color:green;">
+                        <%= msg %></p></center> <br/>
+					<span class="login100-form-title p-b-34 p-t-27">
+						Registration
+					</span>
+
+					<div class="wrap-input100 validate-input" data-validate = "Enter username">
+						<input class="input100" type="text" name="name" placeholder="Enter your name" >
+						<span class="focus-input100" data-placeholder="&#xf207;"></span>
+					</div>
+
+                    <div class="wrap-input100 validate-input" data-validate = "Enter username">
+						<input class="input100" type="text" name="lname" placeholder="Enter you last name">
+						<span class="focus-input100" data-placeholder="&#xf207;"></span>
+					</div>
+
+                     <div class="wrap-input100 validate-input" data-validate = "Enter username">
+						<input class="input100" type="text" name="address" placeholder="Enter your address">
+						<span class="focus-input100" data-placeholder="&#xf207;"></span>
+					</div>
+
+                    <div class="wrap-input100 validate-input" data-validate = "Enter username">
+						<input class="input100" type="number" name="contact" placeholder="Enter your contact">
+						<span class="focus-input100" data-placeholder="&#xf207;"></span>
+					</div>
+
+					<div class="wrap-input100 validate-input" data-validate = "Enter username">
+						<input class="input100" type="file" name="image" placeholder="Enter your contact">
+						<span class="focus-input100" data-placeholder="&#xf207;"></span>
+					</div>
+
+					<div class="wrap-input100 validate-input">
+						<span class="focus-input100 gender" data-placeholder="&#xf207;">
+							<span class="sapn_genderDef">Gender</span>
+						</span>
+						<br/><br/>
+						<span class="span-1male">
+							<label class="u-male">Male</label>
+							<input type="radio" id="contactChoice1" name="gender" value="male" />
+						</span>
+					
+						<span class="span-2female">
+						<label class="u-femail">Female</label>
+						<input type="radio" id="contactChoice2" name="gender" value="female" />
+						</span>
+					</div>
+
+
+                    <div class="wrap-input100 validate-input" data-validate = "Enter username">
+						<input class="input100" type="email" name="email" placeholder="Enter your email">
+						<span class="focus-input100" data-placeholder="&#xf207;"></span>
+					</div>
+
+					<div class="wrap-input100 validate-input" data-validate="Enter password">
+						<input class="input100" type="password" name="password" placeholder="Enter your password">
+						<span class="focus-input100" data-placeholder="&#xf191;"></span>
+					</div>
+
+					<!-- <div class="contact100-form-checkbox">
+						<input class="input-checkbox100" id="ckb1" type="checkbox" name="remember-me">
+						<label class="label-checkbox100" for="ckb1">
+							Remember me
+						</label>
+					</div> -->
+
+					<div class="container-login100-form-btn">
+						<input type="submit" value="Submit" class="login100-form-btn"/>
+							
+					</div>
+
+                     <div class="text-center p-t-90">
+						<a class="txt1" href="userLoginAPI">
+						 User Login
+						</a>
+					</div>
+
+					<div class="text-center p-t-90">
+						<a class="txt1" href="#">
+							Forgot Password?
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	
+
+	<div id="dropDownSelect1"></div>
+	
+<!--===============================================================================================-->
+	<script src="userReg_Loging/vendor/jquery/jquery-3.2.1.min.js"></script>
+<!--===============================================================================================-->
+	<script src="userReg_Loging/vendor/animsition/js/animsition.min.js"></script>
+<!--===============================================================================================-->
+	<script src="userReg_Loging/vendor/bootstrap/js/popper.js"></script>
+	<script src="userReg_Loging/vendor/bootstrap/js/bootstrap.min.js"></script>
+<!--===============================================================================================-->
+	<script src="userReg_Loging/vendor/select2/select2.min.js"></script>
+<!--===============================================================================================-->
+	<script src="userReg_Loging/vendor/daterangepicker/moment.min.js"></script>
+	<script src="userReg_Loging/vendor/daterangepicker/daterangepicker.js"></script>
+<!--===============================================================================================-->
+	<script src="userReg_Loging/vendor/countdowntime/countdowntime.js"></script>
+<!--===============================================================================================-->
+	<script src="userReg_Loging/js/main.js"></script>
+
+</body>
+</html>

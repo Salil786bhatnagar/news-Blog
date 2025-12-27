@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- head start -->
+  <%-include('adminHead', { data: data }) %>
+<!-- head end -->
+<body>
+    <style>
+        div#totalMale {
+    border: 1px solid darkgreen;
+    border-radius: 16px 16px 16px 16px;
+    background: #504949;
+}
+
+div#totalFemale {
+    border: 1px solid darkgreen;
+    border-radius: 16px 16px 16px 16px;
+    background: #cdbbbb;
+}
+
+div#totalUsers {
+    color: darkorange;
+    border-width: 1px;
+    border-style: solid;
+    border-color: darkgreen;
+    border-image: initial;
+    border-radius: 16px;
+    background: rgb(80, 73, 73);
+}
+
+    </style>
+    <!--*******************
+        Preloader start
+    ********************-->
+    <div id="preloader">
+        <div class="sk-three-bounce">
+            <div class="sk-child sk-bounce1"></div>
+            <div class="sk-child sk-bounce2"></div>
+            <div class="sk-child sk-bounce3"></div>
+        </div>
+    </div>
+    <!--*******************
+        Preloader end
+    ********************-->
+
+
+    <!--**********************************
+        Main wrapper start
+    ***********************************-->
+    <div id="main-wrapper">
+
+        <!--**********************************
+            Nav header start
+        ***********************************-->
+        <div class="nav-header">
+            <a href="index.html" class="brand-logo">
+                <img class="logo-abbr" src="./images/logo.png" alt="">
+                <img class="logo-compact" src="./images/logo-text.png" alt="">
+                <img class="brand-title" src="./images/logo-text.png" alt="">
+            </a>
+
+            <div class="nav-control">
+                <div class="hamburger">
+                    <span class="line"></span><span class="line"></span><span class="line"></span>
+                </div>
+            </div>
+        </div>
+        <!--**********************************
+            Nav header end
+        ***********************************-->
+
+        <!--**********************************
+            Header start
+        ***********************************-->
+       <%-include('adminHeader') %>
+        <!--**********************************
+            Header end ti-comment-alt
+        ***********************************-->
+
+        <!--**********************************
+            Sidebar start
+        ***********************************-->
+        <%-include('adminSidebar') %>
+        <!--**********************************
+            Sidebar end
+        ***********************************-->
+
+        <!--**********************************
+            Content body start
+        ***********************************-->
+        <div class="content-body">
+            <!-- row -->
+                <span class="span1">Admin Name: <%= data %></span>
+                <br/><br/>
+                <!-- <span class="span2">Email:<%= data%></span> <br/><br/>
+                <br/><br/>
+                <span class="span3">Password <%= data%>!</span> -->
+                <br/>
+            <script>
+            window.onload = function () {
+                fetch('/admin/user_genderStatus') // or '/user_genderStatus' if not in '/admin'
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (data) {
+                    document.getElementById('totalUsers').innerHTML = data.total_users;
+                    document.getElementById('totalMale').innerHTML = data.total_male;
+                    document.getElementById('totalFemale').innerHTML = data.total_female;
+                })
+                .catch(function (error) {
+                    console.error('Error fetching stats:', error);
+                });
+            };
+            </script>
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="card">
+                            <div class="stat-widget-two card-body">
+                                <div class="stat-content">
+                                    <div class="stat-text">Total Male </div>
+                                    <div class="stat-digit" id="totalMale" style="color:lawngreen"></div>
+
+                                  
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar progress-bar-success w-85" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="card">
+                            <div class="stat-widget-two card-body">
+                                <div class="stat-content">
+                                    <div class="stat-text">Total Female</div>
+                                    <div class="stat-digit" id="totalFemale" style="color:blue;"></div>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar progress-bar-primary w-75" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="card">
+                            <div class="stat-widget-two card-body">
+                                <div class="stat-content">
+                                    <div class="stat-text">Total User's</div>
+                                    <div class="stat-digit" id="totalUsers" style="color:darkorange"></div>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar progress-bar-warning w-50" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <!-- /# column -->
+                </div>
+                <div class="row">
+                   <br/>
+                    <div class="col-xl-12 col-lg-12 col-md-12">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <div class="m-t-10">
+                                    <h4 class="card-title">Customer Feedback</h4>
+                                    <h2 class="mt-3">385749</h2>
+                                </div>
+                                <div class="widget-card-circle mt-5 mb-5" id="info-circle-card">
+                                    <i class="ti-control-shuffle pa"></i>
+                                </div>
+                                <ul class="widget-line-list m-b-15">
+                                    <li class="border-right">92% <br><span class="text-success"><i
+                                                class="ti-hand-point-up"></i> Positive</span></li>
+                                    <li>8% <br><span class="text-danger"><i
+                                                class="ti-hand-point-down"></i>Negative</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+
+            </div>
+        </div>
+        <!--**********************************
+            Content body end
+        ***********************************-->
+
+
+        <!--**********************************
+            Footer start
+        ***********************************-->
+         <%-include('adminFooter') %>
+        <!--**********************************
+            Footer end
+        ***********************************-->
+
+        <!--**********************************
+           Support ticket button start
+        ***********************************-->
+
+        <!--**********************************
+           Support ticket button end
+        ***********************************-->
+
+
+    </div>
+    <!--**********************************
+        Main wrapper end
+    ***********************************-->
+
+    <!--**********************************
+        Scripts
+    ***********************************-->
+    <!-- Required vendors -->
+    
+
+</body>
+
+</html>

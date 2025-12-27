@@ -1,0 +1,24 @@
+input#contactChoice1 {
+    position: relative;
+    bottom: 22px;
+    left: 12%;
+}
+
+span.span-2female {
+    position: relative;
+    bottom: 50px;
+    left: 30%;
+}
+
+input#contactChoice2 {
+    position: relative;
+    bottom: 22px;
+    left: 17%;
+}
+
+span.sapn_genderDef {
+    position: relative;
+    top: 8px;
+    left: 10%;
+    color: #fff;
+}
